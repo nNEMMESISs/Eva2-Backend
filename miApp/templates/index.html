@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block contenido %}
+  <h1>Todos los productos</h1>
+  <div class="grid">
+    {% for p in productos %}
+      <div class="card">
+        {% if p.imagen %}<img src="{{ p.imagen.url }}" alt="{{ p.nombre }}">{% endif %}
+        <h3>{{ p.nombre }}</h3>
+        <p><b>Precio:</b> ${{ p.precio }} · <b>Stock:</b> {{ p.stock }}</p>
+        <a class="btn" href="/producto/{{ p.id }}/">Ver detalle</a>
+      </div>
+    {% empty %}
+      <p>No hay productos cargados.</p>
+    {% endfor %}
+  </div>
+{% endblock %}

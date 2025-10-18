@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Tiendita</title>
+  <style>
+    body{font-family:Arial,Helvetica,sans-serif;margin:0}
+    header,footer{background:#111;color:#fff;padding:12px 16px}
+    nav a{color:#fff;margin-right:10px;text-decoration:none}
+    .contenedor{max-width:1024px;margin:0 auto;padding:16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+    .card{border:1px solid #ddd;border-radius:8px;padding:10px}
+    a.btn{display:inline-block;border:1px solid #111;padding:6px 10px;border-radius:6px}
+    img{max-width:100%;height:auto;display:block}
+  </style>
+</head>
+<body>
+<header>
+  <nav>
+    <a href="/">Inicio</a>
+    {% for c in categorias %}
+      <a href="/categoria/{{ c.id }}/">{{ c.nombre }}</a>
+    {% endfor %}
+    <a style="float:right" href="/admin/">Administrador</a>
+  </nav>
+</header>
+
+<div class="contenedor">
+  {% block contenido %}{% endblock %}
+</div>
+
+<footer><small>Eva2</small></footer>
+</body>
+</html>

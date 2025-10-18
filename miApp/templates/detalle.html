@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block contenido %}
+  <a class="btn" href="/">Volver a inicio</a>
+  <h1>{{ producto.nombre }}</h1>
+  {% if producto.imagen %}<img style="max-width:420px" src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}">{% endif %}
+  <p><b>Precio:</b> ${{ producto.precio }}</p>
+  <p><b>Stock:</b> {{ producto.stock }}</p>
+  <p>{{ producto.descripcion }}</p>
+  <p><i>Categoría:</i> <a href="/categoria/{{ producto.categoria.id }}/">{{ producto.categoria.nombre }}</a></p>
+{% endblock %}
